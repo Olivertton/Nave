@@ -5,25 +5,29 @@
   var KEY = 'nave-estado-v2', OLD_KEY = 'nave-estado-v1';
 
   A.setup();
-  var kick = new root.Kick(), rumble = new root.Rumble(kick), drums = new D(), clock = new root.Clock();
+  var kick = new root.Kick(), rumble = new root.Rumble(kick), drums = new D(), synth = new root.Synth(), clock = new root.Clock();
+  var S = root.Synth;
 
-  var TRACKS = ['kick'].concat(D.ORDER);
-  var NAMES = { kick: 'KICK' }, COLORS = { kick: '#3da9ff' };
+  var TRACKS = ['kick'].concat(D.ORDER, ['synth']);
+  var NAMES = { kick: 'KICK', synth: 'SYNTH' }, COLORS = { kick: '#3da9ff', synth: '#4fe36b' };
   D.ORDER.forEach(function (id) { NAMES[id] = D.VOICES[id].short || D.VOICES[id].name; COLORS[id] = D.VOICES[id].color; });
 
   var pat = {};
   TRACKS.forEach(function (id) { pat[id] = P.parse(id === 'kick' ? 'x...x...x...x...' : '................'); });
+  var notes = [], slides = [];   // sinte: grado de la escala (0..7) y slide de cada paso
+  for (var n = 0; n < 16; n++) { notes.push(0); slides.push(false); }
   var swing = 0, sel = 'kick';
 
   clock.onStep.push(function (s, t, d) {
     var tt = t + (s % 2 ? swing * d : 0);    // swing: retrasa las semicorcheas pares (2ª, 4ª… de cada tiempo)
     TRACKS.forEach(function (id) {
       var v = pat[id][s];
+      if (id === 'synth') { if (v) synth.note(tt, notes[s], v, d, slides[s]); else synth.rest(tt); return; }
       if (!v) return;
       if (id === 'kick') { kick.hit(tt, v); rumble.duckAt(tt); } else drums.hit(id, tt, v);
     });
   });
-  clock.onStop.push(function () { rumble.reset(); drums.stop(); });
+  clock.onStop.push(function () { rumble.reset(); drums.stop(); synth.stop(); });
 
   /* ---------- textos de ayuda ---------- */
   var HELP = {
@@ -56,6 +60,19 @@
     'perc.tune': 'TUNE: la nota de la percusión. Grave = tom industrial; aguda = "toc" metálico.',
     'perc.decay': 'DECAY: lo largo del golpe. Corto para loops rápidos tipo schranz.',
     'perc.drive': 'DRIVE: satura la percusión para que suene industrial y corte la mezcla.',
+    'synth.wave': 'WAVE: forma de onda. Izquierda = sierra (ácida, brillante); derecha = cuadrada (hueca, más industrial).',
+    'synth.detune': 'DETUNE: añade una sierra desafinada. Engorda el sonido y lo hace más ancho y sucio.',
+    'synth.cutoff': 'CUTOFF: el corte del filtro. Cerrado = oscuro y apagado; abierto = brillante. El knob más importante del acid.',
+    'synth.reso': 'RESO: resonancia. Realza el corte del filtro: con mucha, el sonido "silba" y chilla como un 303.',
+    'synth.env': 'ENV: cuánto abre el filtro cada nota. Los pasos fuertes (acentos) lo abren el doble.',
+    'synth.decay': 'DECAY: lo rápido que se cierra el filtro tras cada nota. Corto = stab seco; largo = "uaaa" ácido.',
+    'synth.drive': 'DRIVE: distorsión después del filtro. Clave para el acid duro e industrial.',
+    'synth.level': 'LEVEL: volumen del sinte.',
+    'synth.key': 'KEY: la tonalidad. Pruébala en la misma nota que el bombo (la ves en el TUNE del kick) para que todo cuadre.',
+    'synth.oct': 'OCT: sube o baja todas las notas una octava. Abajo = línea de bajo; arriba = stab o lead.',
+    scale: 'Escala: FRIGIA es la más oscura (la típica del techno duro); MENOR es algo más melódica. Las filas solo tienen notas de la escala: no hay notas que desafinen.',
+    roll: 'Notas: toca una celda para poner esa nota en ese paso; tócala otra vez para quitarla. El volumen fuerte/suave se cambia en la fila SYNTH de arriba.',
+    slide: 'SLIDE: liga ese paso con el siguiente: el tono se desliza sin volver a atacar. Con dos notas distintas suena el "uiuu" ácido.',
     level: 'LEVEL: volumen de esta pista.',
     master: 'MASTER: volumen general. Al final hay un limitador para que la tablet no sature.',
     preset: 'Puntos de partida. Elige uno y luego ajústalo a tu gusto.',
@@ -67,14 +84,18 @@
   /* ---------- formato de valores ---------- */
   var K = root.Kick.map, R = root.Rumble.map, DM = D.MAP;
   function hz(f) { return f >= 1000 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f) + ' Hz'; }
+  function note(f) { return S.NOTE[(Math.round(69 + 12 * Math.log2(f / 440)) % 12 + 12) % 12]; }
   function ms(s) { return Math.round(s * 1000) + ' ms'; }
   function pct(v) { return Math.round(v * 100) + '%'; }
   function sec(s) { return s.toFixed(1) + ' s'; }
   var FMT = {
-    kick: { tune: function (v) { return hz(K.tune(v)); }, punch: pct, decay: function (v) { return ms(K.decay(v)); },
+    kick: { tune: function (v) { var f = K.tune(v); return hz(f) + ' · ' + note(f); }, punch: pct, decay: function (v) { return ms(K.decay(v)); },
       click: pct, drive: pct, tone: function (v) { return hz(K.tone(v)); }, level: pct },
     rumble: { level: pct, decay: function (v) { return sec(R.decay(v)); }, tone: function (v) { return hz(R.tone(v)); },
-      drive: pct, duck: pct, release: function (v) { return ms(R.release(v)); } }
+      drive: pct, duck: pct, release: function (v) { return ms(R.release(v)); } },
+    synth: { wave: pct, detune: pct, cutoff: function (v) { return hz(S.map.cutoff(v)); }, reso: pct, env: pct,
+      decay: function (v) { return ms(S.map.decay(v)); }, drive: pct, level: pct,
+      key: function (v) { return S.NOTE[Math.round(v)]; }, oct: function (v) { v = Math.round(v); return (v > 0 ? '+' : '') + v; } }
   };
   D.ORDER.forEach(function (id) {
     FMT[id] = { level: pct, drive: pct };
@@ -90,7 +111,7 @@
     saveT = setTimeout(function () {
       try {
         localStorage.setItem(KEY, JSON.stringify({ bpm: clock.bpm, swing: swing, kick: kick.p, rumble: rumble.p, drums: drums.p,
-          pat: pat, master: A.master.gain.value, sel: sel }));
+          synth: synth.p, notes: notes, slides: slides, pat: pat, master: A.master.gain.value, sel: sel }));
       } catch (e) { /* sin almacenamiento: no pasa nada */ }
     }, 300);
   }
@@ -108,17 +129,20 @@
       swing = s.swing || 0;
       Object.assign(kick.p, s.kick); Object.assign(rumble.p, s.rumble);
       if (s.drums) D.ORDER.forEach(function (id) { Object.assign(drums.p[id], s.drums[id]); });
+      if (s.synth) Object.assign(synth.p, s.synth);
+      if (s.notes && s.notes.length === 16) notes = s.notes;
+      if (s.slides && s.slides.length === 16) slides = s.slides;
       if (s.pat) TRACKS.forEach(function (id) { if (s.pat[id] && s.pat[id].length === 16) pat[id] = s.pat[id]; });
       if (s.master != null) A.master.gain.value = s.master;
       if (s.sel && TRACKS.indexOf(s.sel) >= 0) sel = s.sel;
-      kick.apply(); rumble.apply(); drums.apply();
+      kick.apply(); rumble.apply(); drums.apply(); synth.apply();
       return true;
     } catch (e) { return false; }
   }
 
   /* ---------- interfaz ---------- */
   var app = document.getElementById('app');
-  var knobs = { kick: {}, rumble: {} }, rows = {}, bpmEl, playBtn, muteBtns = {}, mods = {}, swingKnob;
+  var knobs = { kick: {}, rumble: {}, synth: {} }, rows = {}, bpmEl, playBtn, muteBtns = {}, mods = {}, swingKnob, scopeBox, roll = {};
   D.ORDER.forEach(function (id) { knobs[id] = {}; });
 
   function buildTop() {
@@ -192,7 +216,7 @@
           e.preventDefault(); help('steps');
           var v = pat[id][i];
           pat[id][i] = v === 0 ? 1 : v === 1 ? 0.55 : 0;   // vacío → fuerte → suave → vacío
-          renderRow(id); save();
+          renderRow(id); if (id === 'synth') renderRoll(); save();
         });
         grid.appendChild(b); pads.push(b);
       })(i);
@@ -249,12 +273,85 @@
       mods[id] = [m];
       main.appendChild(m);
     });
+    mods.synth = [module('synth', 'SYNTH', COLORS.synth, synth, ['wave', 'detune', 'cutoff', 'reso', 'env', 'decay', 'drive', 'level'], S.DEF),
+      buildRoll()];
+    mods.synth.forEach(function (m) { main.appendChild(m); });
     var sc = el('section', 'mod scopebox');
     var cv = el('canvas', 'scope');
     sc.appendChild(cv);
     main.appendChild(sc);
+    scopeBox = sc;
     app.appendChild(main);
     scope = new root.Scope(cv, kick, rumble, clock);
+  }
+
+  /* Piano roll del sinte: 8 filas (grados de la escala) × 16 pasos, más la fila de slides. */
+  function buildRoll() {
+    var m = el('section', 'mod roll');
+    m.style.setProperty('--c', COLORS.synth);
+    var h = el('div', 'mhead rhead');
+    h.appendChild(el('span', 'mtitle', 'NOTAS'));
+    var ctr = el('div', 'rctl');
+    ['key', 'oct'].forEach(function (k) {
+      var kn = UI.knob({ label: k.toUpperCase(), min: k === 'key' ? 0 : -1, max: k === 'key' ? 11 : 2, def: S.DEF[k],
+        value: synth.p[k], fmt: FMT.synth[k], cls: 'small',
+        onTouch: function () { help('synth.' + k); },
+        onChange: function (v) { v = Math.round(v); if (v !== synth.p[k]) { synth.set(k, v); renderRoll(); save(); } } });
+      knobs.synth[k] = kn;
+      ctr.appendChild(kn.el);
+    });
+    var sb = el('button', 'scalebtn');
+    sb.addEventListener('click', function () {
+      help('scale');
+      synth.set('scale', synth.p.scale === 'phrygian' ? 'minor' : 'phrygian'); renderRoll(); save();
+    });
+    roll.scaleBtn = sb;
+    ctr.appendChild(sb);
+    h.appendChild(ctr);
+    m.appendChild(h);
+    var g = el('div', 'rgrid');
+    roll.cells = []; roll.labels = []; roll.slides = [];
+    for (var d = 7; d >= 0; d--) (function (d) {
+      var lab = el('div', 'rlab'); g.appendChild(lab); roll.labels[d] = lab;
+      roll.cells[d] = [];
+      for (var i = 0; i < 16; i++) (function (i) {
+        var c = el('button', 'rcell' + (i % 4 === 0 ? ' beat' : '') + (d === 0 || d === 7 ? ' root' : ''));
+        c.addEventListener('pointerdown', function (e) {
+          e.preventDefault(); help('roll');
+          if (pat.synth[i] && notes[i] === d) pat.synth[i] = 0;
+          else { notes[i] = d; if (!pat.synth[i]) pat.synth[i] = 1; }
+          renderRoll(); renderRow('synth'); save();
+          if (!clock.playing) { if (A.ctx.state !== 'running') A.ctx.resume(); synth.tied = false; synth.note(A.ctx.currentTime + 0.01, d, 1, 0.25, false); }
+        });
+        g.appendChild(c); roll.cells[d].push(c);
+      })(i);
+    })(d);
+    g.appendChild(el('div', 'rlab slab', 'SLIDE'));
+    for (var i = 0; i < 16; i++) (function (i) {
+      var c = el('button', 'rslide');
+      c.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); help('slide'); slides[i] = !slides[i]; renderRoll(); save();
+      });
+      g.appendChild(c); roll.slides.push(c);
+    })(i);
+    m.appendChild(g);
+    roll.cols = [];
+    for (var j = 0; j < 16; j++) { roll.cols.push([]); for (var dd = 0; dd < 8; dd++) roll.cols[j].push(roll.cells[dd][j]); roll.cols[j].push(roll.slides[j]); }
+    return m;
+  }
+
+  function renderRoll() {
+    if (!roll.cells) return;
+    for (var d = 0; d < 8; d++) {
+      roll.labels[d].textContent = synth.noteName(d);
+      for (var i = 0; i < 16; i++) {
+        var v = pat.synth[i], hit = v > 0 && notes[i] === d;
+        roll.cells[d][i].classList.toggle('on', hit && v >= 1);
+        roll.cells[d][i].classList.toggle('soft', hit && v < 1);
+      }
+    }
+    roll.slides.forEach(function (c, i) { c.classList.toggle('on', !!slides[i]); });
+    roll.scaleBtn.textContent = (S.SCALES[synth.p.scale] || S.SCALES.phrygian).name;
   }
 
   /* ---------- acciones ---------- */
@@ -264,6 +361,7 @@
       rows[t].row.classList.toggle('sel', t === id);
       mods[t].forEach(function (m) { m.hidden = t !== id; });
     });
+    scopeBox.hidden = id === 'synth';
     save();
   }
 
@@ -295,8 +393,11 @@
     D.ORDER.forEach(function (id) {
       drums.p[id] = Object.assign({ on: true }, D.VOICES[id].def, p.drums[id] || {});
     });
-    kick.apply(); rumble.apply(); drums.apply();
+    synth.p = Object.assign({}, S.DEF, p.synth || {});
+    kick.apply(); rumble.apply(); drums.apply(); synth.apply();
     TRACKS.forEach(function (id) { pat[id] = P.parse(p.pat[id] || ''); });
+    var nt = (p.notes || '').split(''), sl = p.slides || '';
+    for (var i = 0; i < 16; i++) { notes[i] = +(nt[i] || 0) || 0; slides[i] = sl.charAt(i) === 's'; }
     swing = p.swing || 0;
     setBpm(p.bpm);
     syncAll(); save();
@@ -306,6 +407,8 @@
     Object.keys(knobs.kick).forEach(function (k) { knobs.kick[k].set(kick.p[k]); });
     Object.keys(knobs.rumble).forEach(function (k) { knobs.rumble[k].set(rumble.p[k]); });
     D.ORDER.forEach(function (id) { Object.keys(knobs[id]).forEach(function (k) { knobs[id][k].set(drums.p[id][k]); }); });
+    Object.keys(knobs.synth).forEach(function (k) { knobs.synth[k].set(synth.p[k]); });
+    renderRoll();
     knobs.master.set(A.master.gain.value);
     swingKnob.set(swing);
     bpmEl.textContent = clock.bpm;
@@ -319,7 +422,7 @@
       b.classList.toggle('soft', v > 0 && v < 1);
     });
   }
-  function isOn(id) { return id === 'kick' ? kick.p.on : drums.p[id].on; }
+  function isOn(id) { return id === 'kick' ? kick.p.on : id === 'synth' ? synth.p.on : drums.p[id].on; }
   function renderMutes() {
     Object.keys(muteBtns).forEach(function (id) {
       var on = id === 'rumble' ? rumble.p.on : isOn(id);
@@ -337,9 +440,13 @@
         if (lastStep >= 0) pads[lastStep].classList.remove('now');
         if (s >= 0) pads[s].classList.add('now');
       });
+      if (roll.cols) {
+        if (lastStep >= 0) roll.cols[lastStep].forEach(function (c) { c.classList.remove('now'); });
+        if (s >= 0) roll.cols[s].forEach(function (c) { c.classList.add('now'); });
+      }
       lastStep = s;
     }
-    scope.draw();
+    if (!scopeBox.hidden) scope.draw();
     requestAnimationFrame(frame);
   }
 
@@ -362,5 +469,5 @@
     navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 
-  root.Nave = { A: A, kick: kick, rumble: rumble, drums: drums, clock: clock, pat: function () { return pat; } };
+  root.Nave = { A: A, kick: kick, rumble: rumble, drums: drums, synth: synth, clock: clock, pat: function () { return pat; } };
 })(window);

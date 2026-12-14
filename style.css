@@ -89,7 +89,7 @@ button { font: inherit; color: var(--txt); }
 }
 .track { display: flex; align-items: center; gap: 1vw; --c: #3da9ff; }
 .tname {
-  width: clamp(60px, 7.5vw, 96px); height: clamp(26px, 5.2vh, 46px); border-radius: 8px; border: 1px solid var(--line);
+  width: clamp(60px, 7.5vw, 96px); height: clamp(22px, 4.4vh, 40px); border-radius: 8px; border: 1px solid var(--line);
   background: var(--plate2); color: var(--c); font-weight: 800; letter-spacing: .08em; font-size: clamp(10px, 1.8vh, 14px);
   touch-action: none; padding: 0;
 }
@@ -97,7 +97,7 @@ button { font: inherit; color: var(--txt); }
 .track.muted { opacity: .4; }
 .steps { flex: 1 1 auto; display: grid; grid-template-columns: repeat(16, 1fr); gap: 0.45vw; }
 .step {
-  height: clamp(26px, 5.2vh, 46px); border-radius: 7px; background: var(--ctl); border: 1px solid #3a3f4c;
+  height: clamp(22px, 4.4vh, 40px); border-radius: 7px; background: var(--ctl); border: 1px solid #3a3f4c;
   touch-action: none; padding: 0;
 }
 .step.alt { background: #1f232b; }
@@ -113,7 +113,7 @@ button { font: inherit; color: var(--txt); }
   display: flex; flex-direction: column; min-height: 0; --c: #3da9ff;
 }
 .mod[hidden] { display: none; }
-.mod.drum { grid-column: span 2; }
+.mod.drum, .mod.roll { grid-column: span 2; }
 .mhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.4vh; }
 .mtitle { font-weight: 800; letter-spacing: .14em; font-size: clamp(12px, 2.2vh, 18px); color: var(--c); }
 .mod .kind::before { background: var(--c); }
@@ -129,3 +129,28 @@ button { font: inherit; color: var(--txt); }
 .drum .knobs { --k: clamp(48px, 13vh, 104px); }
 .scopebox { padding: 0.6vh; }
 .scope { width: 100%; height: 100%; display: block; background: #0c0d11; border-radius: 6px; }
+
+/* ---------- piano roll del sinte ---------- */
+.mod.roll { padding: 0.5vh 0.8vw; }
+.rhead { margin-bottom: 0.3vh; }
+.rctl { display: flex; align-items: center; gap: 1vw; }
+.rctl .knob { --k: clamp(26px, 5vh, 40px); flex-direction: row; gap: 6px; }
+.scalebtn {
+  border-radius: 6px; border: 1px solid var(--c); background: transparent; color: var(--c); font-weight: 800;
+  font-size: var(--fs); padding: 6px 10px; letter-spacing: .08em; touch-action: manipulation;
+}
+.rgrid {
+  flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: clamp(36px, 4vw, 52px) repeat(16, 1fr);
+  grid-template-rows: repeat(8, 1fr) 0.8fr; gap: 3px;
+}
+.rlab { font-size: var(--fs); color: var(--dim); display: flex; align-items: center; justify-content: flex-end; padding-right: 4px; font-variant-numeric: tabular-nums; }
+.slab { color: var(--c); font-weight: 700; }
+.rcell, .rslide { border: 0; border-radius: 4px; background: #1c1f26; padding: 0; touch-action: none; min-height: 0; }
+.rcell.beat { background: #242833; }
+.rcell.root { box-shadow: inset 0 0 0 1px #343946; }
+.rcell.on { background: var(--c); box-shadow: 0 0 6px color-mix(in srgb, var(--c) 50%, transparent); }
+.rcell.soft { background: color-mix(in srgb, var(--c) 45%, #262a33); }
+.rslide { background: #15171c; border: 1px solid #2c303a; }
+.rslide.on { background: color-mix(in srgb, var(--c) 30%, #15171c); border-color: var(--c); }
+.rslide.on::after { content: "⌒"; color: var(--c); font-size: var(--fs); }
+.rcell.now, .rslide.now { outline: 2px solid #fff; outline-offset: -2px; }

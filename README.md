@@ -1,4 +1,4 @@
-# Nave · etapa 2
+# Nave · etapa 3
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -12,7 +12,7 @@ Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonid
 - **BPM**: con − y + (si los mantienes pulsados, va más rápido), o arrastrando el número arriba o abajo. Doble toque = 150. Rango de 120 a 180.
 - **SWING** (0–50 %): retrasa la 2ª y la 4ª semicorchea de cada tiempo para dar rebote. Afecta a todas las pistas. En hard techno se usa poco, entre 0 y 15 %.
 - **Presets**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el swing, los patrones de todas las pistas y todos los knobs. Limpio deja solo el bombo, sin distorsión ni rumble, para entender qué hace cada knob.
-- **Pistas**: KICK, HAT, OPEN (hat abierto), CLAP, RIDE y PERC. Cada una tiene su fila de 16 pasos; cada cuadro es una semicorchea y cada grupo de 4 es un tiempo.
+- **Pistas**: KICK, HAT, OPEN (hat abierto), CLAP, RIDE, PERC y SYNTH. Cada una tiene su fila de 16 pasos; cada cuadro es una semicorchea y cada grupo de 4 es un tiempo.
 - **Volumen por paso**: un toque pone el paso **fuerte** (color lleno), otro lo deja **suave** (color apagado) y otro lo vacía.
 - **Elegir pista**: toca su nombre (a la izquierda) y debajo aparecen sus controles. Con KICK salen el kick y el rumble.
 - **Knobs**: arrastra arriba o abajo. Doble toque = valor inicial. Al tocar uno, la línea de ayuda de arriba explica qué hace.
@@ -32,6 +32,8 @@ Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonid
 | DRIVE | Distorsión. Cada golpe se distorsiona antes de su envolvente, así que la cola sigue apagándose |
 | TONE | Filtro paso-bajo después de la distorsión |
 | LEVEL | Volumen |
+
+El valor de TUNE muestra también la nota (p. ej. `50 Hz · G`): pon la KEY del sinte en esa misma nota para que todo cuadre.
 
 ### RUMBLE
 Es la técnica clásica de DAW: un envío del bombo limpio a una reverb larga, filtros que dejan solo el grave, distorsión y un *sidechain* que lo aparta en cada bombo.
@@ -56,14 +58,35 @@ Todo sintetizado: los metales (hats y ride) salen de 6 osciladores cuadrados des
 | RIDE | TONE, DECAY, LEVEL |
 | PERC | TUNE (nota: grave = tom industrial, aguda = "toc" metálico), DECAY, DRIVE, LEVEL |
 
+### SYNTH
+Sinte mono para stabs y líneas ácidas/industriales: sierra, cuadrada y una sierra desafinada → dos filtros paso-bajo en cadena (24 dB) con envolvente → distorsión.
+
+| Knob | Qué hace |
+|---|---|
+| WAVE | De sierra (ácida, brillante) a cuadrada (hueca, industrial) |
+| DETUNE | Añade una sierra desafinada: más ancho y sucio |
+| CUTOFF | Corte del filtro |
+| RESO | Resonancia: con mucha, "silba" como un 303 |
+| ENV | Cuánto abre el filtro cada nota. Los pasos fuertes (acentos) lo abren el doble |
+| DECAY | Lo rápido que se cierra el filtro: corto = stab, largo = "uaaa" ácido |
+| DRIVE | Distorsión después del filtro |
+| LEVEL | Volumen |
+
+**NOTAS** (piano roll, a la derecha al elegir SYNTH):
+- 8 filas con las notas de la escala (de la tónica a su octava), así que no hay notas que desafinen. Toca una celda para poner esa nota en ese paso y otra vez para quitarla. Con la app parada, al tocar suena la nota.
+- **KEY**: la tonalidad. **OCT**: una octava abajo (bajo) o hasta dos arriba (stab o lead). **FRIGIA / MENOR**: la escala. La frigia es la más oscura y la típica del techno duro.
+- **SLIDE**: liga ese paso con el siguiente. El tono se desliza sin volver a atacar.
+- El volumen fuerte/suave de cada nota se cambia en la fila SYNTH del secuenciador. Fuerte = acento: más brillo y más volumen.
+
 ## Hoja de ruta
 1. **Hecho:** app instalable, transporte, BPM, kick sintetizado y rumble con sidechain.
 2. **Hecho:** batería (hat, open hat, clap, ride y perc), volumen por paso y swing.
-3. Sintes: stab ácido o industrial con filtro, resonancia y distorsión, y secuenciador de notas.
+3. **Hecho:** sinte mono (stab y acid) con filtro de 24 dB, resonancia, envolvente, distorsión, acentos, slides y piano roll por escala.
 4. Efectos y mezcla: reverb, delay, distorsión, EQ por canal y limitador en el máster.
-5. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
-6. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
-7. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
+5. Voces: grabar con el micro o subir un audio, trocear, cambiar tono y duración, reverse y efectos.
+6. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
+7. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
+8. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
 
 ## Estructura (cada archivo toca una sola cosa)
 | Archivo | Qué hace |
@@ -73,6 +96,7 @@ Todo sintetizado: los metales (hats y ride) salen de 6 osciladores cuadrados des
 | `kick.js` | Síntesis del bombo |
 | `rumble.js` | Rumble: reverb, filtros, distorsión y sidechain |
 | `drums.js` | Síntesis de la batería |
+| `synth.js` | Sinte mono con filtro, slides y escalas |
 | `presets.js` | Puntos de partida por estilo (sonidos y patrones) |
 | `scope.js` | Visor de sidechain y espectro |
 | `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |

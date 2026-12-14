@@ -1,7 +1,7 @@
 /* Service worker: guarda la app en el dispositivo para que funcione sin conexión.
  * Responde desde la caché y, en segundo plano, descarga la versión nueva (se ve en la siguiente apertura). */
-var CACHE = 'nave-v2';
-var FILES = ['./', 'index.html', 'style.css', 'audio.js', 'controls.js', 'kick.js', 'rumble.js', 'drums.js', 'clock.js',
+var CACHE = 'nave-v3';
+var FILES = ['./', 'index.html', 'style.css', 'audio.js', 'controls.js', 'kick.js', 'rumble.js', 'drums.js', 'synth.js', 'clock.js',
   'presets.js', 'scope.js', 'main.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
