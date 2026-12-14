@@ -1,0 +1,72 @@
+# Nave · etapa 1
+
+Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
+
+## Publicarlo en GitHub Pages
+1. En el repositorio: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
+2. Abre en el navegador de la tablet, en horizontal, la dirección que te da GitHub (`https://olivertton.github.io/Nave/`).
+3. En Chrome, "Instalar aplicación" o "Añadir a pantalla de inicio" la deja como una app: se abre a pantalla completa y funciona sin conexión.
+
+## Cómo se usa
+- **▶ / ■**: arranca y para (también con la barra espaciadora si conectas un teclado).
+- **BPM**: con − y + (si los mantienes pulsados, va más rápido), o arrastrando el número arriba o abajo. Doble toque = 150. Rango de 120 a 180.
+- **Presets**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el patrón y todos los knobs. Limpio sirve para oír el bombo sin distorsión ni rumble y entender qué hace cada knob.
+- **Pasos**: 16 por compás. Cada cuadro es una semicorchea y cada grupo de 4 es un tiempo. Tócalos para poner o quitar bombos.
+- **Knobs**: arrastra arriba o abajo. Doble toque = valor inicial. Al tocar uno, la línea de ayuda de arriba explica qué hace.
+- **ON / OFF** en cada módulo: apaga ese sonido para oír el otro solo.
+- **Visor**:
+  - Arriba se ve un compás con el volumen del bombo (azul) y el del rumble (naranja). Ahí se ve el *sidechain*: el naranja se hunde en cada bombo.
+  - Abajo está el espectro de graves de la salida; la línea azul marca la nota del bombo (TUNE).
+- Lo que tocas se guarda solo en la tablet y al volver a abrir la app sigue como lo dejaste.
+
+### KICK
+| Knob | Qué hace |
+|---|---|
+| TUNE | Nota del bombo, de 40 a 70 Hz |
+| PUNCH | Cuánto baja el tono al inicio del golpe y cuánto tarda en hacerlo: la pegada |
+| DECAY | Lo que dura el golpe. Largo da el *boom* del hard techno; corto, el bombo seco del schranz |
+| CLICK | Chasquido del ataque; ayuda a que se oiga en altavoces pequeños |
+| DRIVE | Distorsión. Cada golpe se distorsiona antes de su envolvente, así que la cola sigue apagándose |
+| TONE | Filtro paso-bajo después de la distorsión |
+| LEVEL | Volumen |
+
+### RUMBLE
+Es la técnica clásica de DAW: un envío del bombo limpio a una reverb larga, filtros que dejan solo el grave, distorsión y un *sidechain* que lo aparta en cada bombo.
+
+| Knob | Qué hace |
+|---|---|
+| LEVEL | Volumen del rumble |
+| DECAY | Largo de la reverb (0,3–3 s). Al soltar el knob, la reverb se rehace en un momento |
+| TONE | Frecuencia de corte, de 50 a 300 Hz |
+| DRIVE | Saturación del rumble |
+| DUCK | Profundidad del sidechain |
+| RELEASE | Lo que tarda en volver tras cada bombo |
+
+## Hoja de ruta
+1. **Hecho:** app instalable, transporte, BPM, kick sintetizado y rumble con sidechain.
+2. Batería: hats, clap, ride y percusión industrial; swing y volumen por paso.
+3. Sintes: stab ácido o industrial con filtro, resonancia y distorsión, y secuenciador de notas.
+4. Efectos y mezcla: reverb, delay, distorsión, EQ por canal y limitador en el máster.
+5. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
+6. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
+7. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
+
+## Estructura (cada archivo toca una sola cosa)
+| Archivo | Qué hace |
+|---|---|
+| `audio.js` | Contexto de audio, bus máster, limitador y utilidades (curva de distorsión, ruido) |
+| `clock.js` | Reloj del secuenciador: programa los pasos por adelantado en el reloj del audio |
+| `kick.js` | Síntesis del bombo |
+| `rumble.js` | Rumble: reverb, filtros, distorsión y sidechain |
+| `presets.js` | Puntos de partida por estilo |
+| `scope.js` | Visor de sidechain y espectro |
+| `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |
+| `main.js` | Une todo: interfaz, ayuda, guardado y bucle de dibujo |
+| `sw.js`, `manifest.json`, `icon-*.png` | App instalable y sin conexión |
+| `style.css` | Aspecto |
+
+## Límites conocidos
+- El audio por Bluetooth añade retardo: para tocar en tiempo real es mejor usar auriculares con cable.
+- Los altavoces de la tablet apenas dan graves por debajo de 80–100 Hz. El rumble y la nota del bombo se juzgan con auriculares, y el visor ayuda a verlos.
+- La instalación y el modo sin conexión necesitan abrirla desde GitHub Pages (https). Abriendo `index.html` como archivo también funciona, pero sin instalar.
+- Para depurar, en la consola del navegador está `Nave`, con el audio, el kick, el rumble y el reloj.
