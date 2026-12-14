@@ -1,4 +1,4 @@
-# Nave · etapa 6
+# Nave · etapa 7
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -102,6 +102,20 @@ El botón **ARREGLO** abre la canción completa en bloques de **8 compases** (32
 - **Número de compás**: tócalo para tocar la canción desde ahí (pasa a modo CANCIÓN). Arriba se ve el compás y el tiempo.
 - En modo CANCIÓN, la vista de pasos enseña el patrón que está sonando.
 
+### PROYECTO
+- **Proyectos**: escribe un nombre y pulsa **GUARDAR**. Se guarda en la tablet todo: sonidos, patrones, arreglo, mezcla y la voz. **ABRIR** lo recupera y **BORRAR** lo quita (dos toques). Guardar con el mismo nombre lo sobrescribe.
+- **NUEVO**: empieza de cero, solo con el bombo limpio (dos toques; lo que no hayas guardado se pierde).
+- **A ARCHIVO / DESDE ARCHIVO**: pasa el proyecto a un `.nave.json` (con la voz dentro) para guardarlo en Drive o abrirlo en otro dispositivo.
+- Además, lo que estés haciendo se guarda solo y sigue ahí al volver a abrir la app.
+
+**Exportar audio**
+- **Título, artista y género** van como etiquetas en el MP3 (ID3) y en el WAV (INFO). El artista se recuerda para la próxima vez.
+- **Qué**: la **CANCIÓN** (el arreglo completo) o el patrón que editas repetido 16, 32 o 64 compases.
+- **Formato**: **MP3** de 192 kbps, ligero y con etiquetas que lee la biblioteca de Mesa_dj, o **WAV** de 16 bits, máxima calidad y mucho más pesado.
+- **EXPORTAR**: el audio se calcula aparte (*render offline*), sin tocarlo en tiempo real, y se descarga como `Título (150 BPM).mp3`. En la tablet aparece en Descargas, y **COMPARTIR** lo manda a Drive, WhatsApp, etc. si el navegador lo permite.
+- Una canción de 4 minutos tarda alrededor de un par de minutos en calcularse; la barra muestra el progreso.
+- **Para pincharla en Mesa_dj**: BIBLIOTECA → **+ Importar** y elige el MP3. Título, artista y género salen de las etiquetas, y el BPM lo analiza Mesa_dj (si sale la mitad, usa ×2).
+
 ### MIXER
 El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez vuelves a los pasos. Los presets no tocan la mezcla: lo que ajustes aquí se queda.
 
@@ -122,7 +136,7 @@ El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez
 4. **Hecho:** mezclador (EQ, pan, envíos, sidechain por pista, faders y vúmetros), reverb, delay sincronizado y LOUD en el máster.
 5. **Hecho:** voces (grabar o subir, región, 8 chops, tono y duración por separado, reverse, filtro, drive, gate).
 6. **Hecho:** patrones A–D, arreglo por bloques de 8 compases con pistas por bloque, automatización de filtro y plantilla.
-7. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
+7. **Hecho:** proyectos (guardar, abrir, archivo) y exportar a MP3 con etiquetas para Mesa_dj o a WAV, con render offline.
 8. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
 
 ## Estructura (cada archivo toca una sola cosa)
@@ -138,6 +152,8 @@ El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez
 | `help.js` | Textos de la línea de ayuda |
 | `scope.js` | Visor de sidechain y espectro |
 | `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |
+| `render.js` | Render offline de la canción o del patrón (por tandas) |
+| `encode.js`, `lame.min.js` | WAV y MP3 con etiquetas; el MP3 usa [lamejs](https://github.com/zhuker/lamejs) (LGPL, ver `lame.LICENSE`) |
 | `mixerui.js`, `voxui.js`, `songui.js`, `projui.js`, `school.js` | Vistas: mezclador, voces, arreglo, proyecto y escuela |
 | `main.js` | Estado (patrones, canción), reproducción, interfaz principal y guardado |
 | `sw.js`, `manifest.json`, `icon-*.png` | App instalable y sin conexión |

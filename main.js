@@ -37,35 +37,44 @@
   }
 
   /* ---------- reproducción ---------- */
-  var playing = { pat: 0, block: -1 };
-  clock.onStep.push(function (s, t, d, k) {
+  /* Un paso del secuenciador. E = motores ({kick, rumble, mix, drums, synth, vox}); sirve igual para tocar en
+   * directo que para el render del exportador. Devuelve false si la canción ya ha terminado. */
+  function playStep(E, s, t, d, k, info) {
     var tt = t + (s % 2 ? st.swing * d : 0);    // swing: retrasa las semicorcheas pares
     var pt, mute = null;
-    if (st.song.mode === 'song') {
-      var bar = Math.floor(k / 16), b = Math.floor(bar / BLOCK_BARS), end = songEndBlock();
-      if (b >= end) {
-        if (b === end && s === 0 && bar % BLOCK_BARS === 0) {
-          // fin: para cuando suene este instante (deja sonar las colas un momento)
-          setTimeout(function () { if (clock.playing) togglePlay(); }, Math.max(0, (t - A.ctx.currentTime) * 1000 + 400));
-          A.filterAt(t, 0, 0);
-        }
-        return;
-      }
+    var songMode = info && 'song' in info ? info.song : st.song.mode === 'song';
+    if (songMode) {
+      var bar = Math.floor(k / 16), b = Math.floor(bar / BLOCK_BARS);
+      if (b >= songEndBlock()) { A.filterAt(t, 0, 0); return false; }
       var blk = st.song.blocks[b];
-      playing.block = b;
-      A.filterAt(t, blk.filt, ((bar % BLOCK_BARS) * 16 + s) / (BLOCK_BARS * 16));
-      if (blk.pat < 0) { synth.rest(tt); return; }
-      pt = st.patterns[blk.pat]; mute = blk.mute; playing.pat = blk.pat;
-    } else { pt = cp(); playing.block = -1; playing.pat = st.cur; }
+      if (info) info.block = b;
+      // el filtro solo se automatiza si el bloque lo usa (y se reabre al empezar cada bloque)
+      if (blk.filt || (s === 0 && bar % BLOCK_BARS === 0)) A.filterAt(t, blk.filt, ((bar % BLOCK_BARS) * 16 + s) / (BLOCK_BARS * 16));
+      if (blk.pat < 0) { E.synth.rest(tt); return true; }
+      pt = st.patterns[blk.pat]; mute = blk.mute;
+      if (info) info.pat = blk.pat;
+    } else { pt = cp(); if (info) { info.block = -1; info.pat = st.cur; } }
     TRACKS.forEach(function (id) {
       var v = pt.pat[id][s];
       if (mute && !mute[id]) v = 0;
-      if (id === 'synth') { if (v) synth.note(tt, pt.notes[s], v, d, pt.slides[s]); else synth.rest(tt); return; }
+      if (id === 'synth') { if (v) E.synth.note(tt, pt.notes[s], v, d, pt.slides[s]); else E.synth.rest(tt); return; }
       if (!v) return;
-      if (id === 'kick') { kick.hit(tt, v); rumble.duckAt(tt); mix.duckAt(tt); }
-      else if (id === 'vox') vox.hit(tt, pt.chops[s], v, d);
-      else drums.hit(id, tt, v);
+      if (id === 'kick') { E.kick.hit(tt, v); E.rumble.duckAt(tt); E.mix.duckAt(tt); }
+      else if (id === 'vox') E.vox.hit(tt, pt.chops[s], v, d);
+      else E.drums.hit(id, tt, v);
     });
+    return true;
+  }
+
+  var ENG = { kick: kick, rumble: rumble, mix: mix, drums: drums, synth: synth, vox: vox };
+  var playing = { pat: 0, block: -1 }, ending = false;
+  clock.onStep.push(function (s, t, d, k) {
+    var ok = playStep(ENG, s, t, d, k, playing);
+    if (!ok && !ending) {
+      // fin de la canción: para cuando suene este instante (deja sonar las colas un momento)
+      ending = true;
+      setTimeout(function () { ending = false; if (clock.playing) togglePlay(); }, Math.max(0, (t - A.ctx.currentTime) * 1000 + 400));
+    }
   });
   clock.onStop.push(function () {
     rumble.reset(); mix.reset(); drums.stop(); synth.stop(); vox.stop();
@@ -622,7 +631,7 @@
     knobs: knobs, rolls: rolls, buildRollGrid: buildRollGrid, select: select, showView: showView, setBpm: setBpm,
     setPattern: setPattern, setMode: setMode, applyPreset: applyPreset, togglePlay: togglePlay, playFrom: playFrom,
     serialize: serialize, deserialize: deserialize, emptyPattern: emptyPattern, emptyBlock: emptyBlock,
-    songEndBlock: songEndBlock, playing: playing, onFrame: function (f) { frameHooks.push(f); },
+    songEndBlock: songEndBlock, playing: playing, playStep: playStep, onFrame: function (f) { frameHooks.push(f); },
     hz: hz, pct: pct
   };
 

@@ -47,17 +47,38 @@
 
   Drums.prototype.set = function (id, k, v) { this.p[id][k] = v; this.apply(); };
 
-  /* Fuente metálica: 6 cuadradas. mul desplaza todo el racimo (ride más agudo). */
-  function metal(ctx, t, end, mul, dest) {
-    var mix = ctx.createGain();
-    mix.gain.value = 1.1;
+  /* Fuente metálica: 6 cuadradas desafinadas (mul desplaza todo el racimo: el ride va más agudo).
+   * Se calcula una sola vez en un buffer de 2 s (cuadradas con PolyBLEP para que no ensucien de aliasing)
+   * y cada golpe solo reproduce ese buffer: mucho más ligero que 6 osciladores por golpe. */
+  var metalCache = {};
+  function metalBuffer(ctx, mul) {
+    var key = ctx.sampleRate + ':' + mul;
+    if (metalCache[key] && metalCache[key].ctx === ctx) return metalCache[key].buf;
+    var sr = ctx.sampleRate, len = Math.floor(sr * 2), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
     METAL.forEach(function (f) {
-      var o = ctx.createOscillator();
-      o.type = 'square'; o.frequency.value = f * mul;
-      o.connect(mix); o.start(t); o.stop(end);
+      var dt = f * mul / sr, ph = Math.random();
+      for (var i = 0; i < len; i++) {
+        var v = ph < 0.5 ? 1 : -1;
+        // PolyBLEP en los dos saltos de la cuadrada
+        var t = ph;
+        if (t < dt) { t /= dt; v += t + t - t * t - 1; } else if (t > 1 - dt) { t = (t - 1) / dt; v += t * t + t + t + 1; }
+        t = (ph + 0.5) % 1;
+        if (t < dt) { t /= dt; v -= t + t - t * t - 1; } else if (t > 1 - dt) { t = (t - 1) / dt; v -= t * t + t + t + 1; }
+        d[i] += v;   // mismo nivel que 6 osciladores reales (el buffer admite picos > 1)
+        ph += dt; if (ph >= 1) ph -= 1;
+      }
     });
-    mix.connect(dest);
-    return mix;
+    metalCache[key] = { ctx: ctx, buf: buf };
+    return buf;
+  }
+  function metal(ctx, t, end, mul, dest) {
+    var s = ctx.createBufferSource();
+    s.buffer = metalBuffer(ctx, mul);
+    s.playbackRate.value = 1;
+    var g = ctx.createGain(); g.gain.value = 1.1;
+    s.connect(g); g.connect(dest);
+    s.start(t, Math.random() * 0.2, Math.min(1.75, end - t));
+    return g;
   }
 
   function envGain(ctx, t, vel, dec, dest) {

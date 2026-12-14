@@ -278,3 +278,33 @@ button { font: inherit; color: var(--txt); }
 .sfilt.on { background: #5a4a8a; }
 .now { outline: 2px solid #fff; outline-offset: -2px; }
 .slegend { color: var(--dim); font-size: calc(var(--fs) * .95); }
+
+/* ---------- proyecto ---------- */
+.projv { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8vw; }
+.pcol {
+  background: var(--plate); border: 1px solid var(--line); border-radius: 10px; padding: 1.2vh 1.2vw;
+  display: flex; flex-direction: column; gap: 1vh; min-height: 0; overflow: auto;
+}
+.pcol .mtitle { color: #fff; }
+.pnote { color: var(--dim); font-size: clamp(10px, 1.7vh, 13px); margin: 0; line-height: 1.35; }
+.prow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pin {
+  flex: 1 1 auto; min-width: 0; height: clamp(32px, 5.6vh, 44px); border-radius: 8px; border: 1px solid #3a3f4c;
+  background: #0c0d11; color: var(--txt); padding: 0 10px; font: inherit; font-size: clamp(12px, 2vh, 16px);
+  -webkit-user-select: text; user-select: text;
+}
+.pmsg { min-height: 1.2em; color: var(--txt); font-size: clamp(11px, 1.8vh, 14px); }
+.pmsg.bad { color: #ff6b6b; }
+.plist { flex: 1 1 auto; min-height: 60px; overflow: auto; display: flex; flex-direction: column; gap: 5px; }
+.pempty { color: var(--dim); font-size: clamp(11px, 1.8vh, 14px); padding: 8px 0; }
+.pitem2 { display: flex; align-items: center; gap: 6px; background: var(--plate2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.ptxt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.ptxt b { font-size: clamp(12px, 2vh, 15px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptxt span { color: var(--dim); font-size: clamp(10px, 1.6vh, 12px); }
+.pfield { display: flex; flex-direction: column; gap: 4px; }
+.pfield > span { color: var(--dim); font-size: var(--fs); text-transform: uppercase; letter-spacing: .06em; }
+.pchoice { display: flex; gap: 6px; flex-wrap: wrap; }
+.tbtn.big { height: clamp(42px, 7.5vh, 58px); font-size: clamp(13px, 2.3vh, 18px); }
+.tbtn:disabled { opacity: .5; }
+.pprog { height: 8px; background: #0c0d11; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #2c303a; }
+.pprog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }

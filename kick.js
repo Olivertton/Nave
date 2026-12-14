@@ -58,7 +58,7 @@
     drv.gain.setValueAtTime(0, t);
     drv.gain.linearRampToValueAtTime(1, t + 0.0015);
     var sh = ctx.createWaveShaper();
-    sh.curve = this.curve; sh.oversample = '4x';
+    sh.curve = this.curve; sh.oversample = '2x';
     var g = ctx.createGain();                 // envolvente de volumen: se mantiene un poco y cae
     var hold = t + dec * 0.4, tc = dec * 0.2, end = hold + tc * 7;
     g.gain.setValueAtTime(vel, t);
