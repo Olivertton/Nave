@@ -32,7 +32,7 @@
     this.oA.connect(this.gA); this.oB.connect(this.gB); this.oC.connect(this.gC);
     [this.gA, this.gB, this.gC].forEach(function (g) { g.connect(this.f1); }, this);
     this.f1.connect(this.f2); this.f2.connect(this.amp); this.amp.connect(this.pre);
-    this.pre.connect(this.shaper); this.shaper.connect(this.hp); this.hp.connect(this.out); this.out.connect(A.bus);
+    this.pre.connect(this.shaper); this.shaper.connect(this.hp); this.hp.connect(this.out); this.out.connect(A.dest('synth'));
     this.oA.start(t); this.oB.start(t); this.oC.start(t);
     this.tied = false;   // la nota anterior tenía slide: esta se liga
     this.apply();

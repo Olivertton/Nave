@@ -23,9 +23,13 @@ html, body {
 }
 button { font: inherit; color: var(--txt); }
 #app {
-  display: grid; grid-template-rows: auto auto auto minmax(0, 1fr);
+  display: flex; flex-direction: column;
   height: 100vh; height: 100dvh; gap: 0.8vh; padding: 0.8vh 0.8vw;
 }
+#app > * { flex: 0 0 auto; }
+#app > .main, #app > .mixer { flex: 1 1 0; min-height: 0; }
+[hidden] { display: none !important; }
+.na { visibility: hidden; }
 #rotate-hint {
   display: none; position: fixed; inset: 0; z-index: 10; background: var(--bg);
   align-items: center; justify-content: center; font-size: 5vw; text-align: center; padding: 8vw;
@@ -154,3 +158,51 @@ button { font: inherit; color: var(--txt); }
 .rslide.on { background: color-mix(in srgb, var(--c) 30%, #15171c); border-color: var(--c); }
 .rslide.on::after { content: "⌒"; color: var(--c); font-size: var(--fs); }
 .rcell.now, .rslide.now { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* ---------- botón MIXER ---------- */
+.mixbtn {
+  border-radius: 8px; border: 1px solid #3a3f4c; background: var(--ctl); font-weight: 800; letter-spacing: .1em;
+  height: clamp(34px, 6vh, 46px); padding: 0 14px; font-size: clamp(11px, 1.9vh, 15px); touch-action: manipulation;
+}
+.mixbtn.on { background: var(--accent); color: #111; border-color: var(--accent); }
+
+/* ---------- mezclador ---------- */
+.mixer {
+  display: grid; grid-template-columns: repeat(8, 1fr) 1.5fr 0.9fr; gap: 0.5vw;
+}
+.strip {
+  background: var(--plate); border: 1px solid var(--line); border-radius: 10px; padding: 0.6vh 0.4vw;
+  display: flex; flex-direction: column; align-items: center; gap: 0.6vh; min-height: 0; min-width: 0; --c: #fff;
+}
+.sname { color: var(--c); font-weight: 800; letter-spacing: .08em; font-size: clamp(9px, 1.7vh, 13px); white-space: nowrap; }
+.sknobs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4vh 0.3vw; justify-items: center; width: 100%; }
+.sknobs.one { grid-template-columns: repeat(3, 1fr); }
+.mk { --k: clamp(24px, 5vh, 40px); gap: 1px; }
+.mk .klabel, .mk .kval { font-size: calc(var(--fs) * .85); }
+.mk .kind::before { background: var(--c); }
+.fwrap { flex: 1 1 auto; min-height: 60px; display: flex; gap: 4px; width: 100%; justify-content: center; }
+.fval { font-size: var(--fs); color: var(--txt); font-variant-numeric: tabular-nums; }
+.strip .mute { padding: 4px 10px; }
+.meter { width: 8px; background: #07080a; border-radius: 3px; position: relative; overflow: hidden; box-shadow: 0 0 0 1px #2c303a; }
+.meter i { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #39d26b; }
+.meter i.hot { background: #ffb02e; }
+.meter i.clip { background: #ff3b3b; }
+.meter.big { flex: 1 1 auto; width: 22px; margin-top: 0.6vh; }
+.dtimes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 100%; }
+.dtime {
+  border-radius: 6px; border: 1px solid #3a3f4c; background: var(--ctl); font-size: var(--fs); font-weight: 700;
+  height: clamp(26px, 4.6vh, 36px); padding: 0; touch-action: manipulation;
+}
+.dtime.on { background: var(--c); color: #111; }
+.strip.fx { justify-content: flex-start; }
+
+/* faders (los mismos que Mesa_dj) */
+.fader { position: relative; --thumb-h: clamp(16px, 3.4vh, 26px); }
+.fader.v { padding: calc(var(--thumb-h) / 2) 0; width: clamp(28px, 3.2vw, 44px); height: 100%; }
+.fader.v .ftrack { position: relative; height: 100%; width: 100%; touch-action: none; }
+.fader.v .ftrack::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #07080a; border-radius: 2px; box-shadow: 0 0 0 1px #2c303a; }
+.fader.v .fthumb {
+  position: absolute; left: 50%; width: 86%; height: var(--thumb-h); transform: translate(-50%, -50%);
+  background: linear-gradient(#4a5060, #2b2f39); border: 1px solid #555c6d; border-radius: 4px;
+}
+.fader.v .fthumb::after { content: ""; position: absolute; left: 8%; right: 8%; top: 50%; height: 2px; background: var(--c, #fff); transform: translateY(-50%); }

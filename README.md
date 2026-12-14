@@ -1,4 +1,4 @@
-# Nave · etapa 3
+# Nave · etapa 4
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -78,11 +78,24 @@ Sinte mono para stabs y líneas ácidas/industriales: sierra, cuadrada y una sie
 - **SLIDE**: liga ese paso con el siguiente. El tono se desliza sin volver a atacar.
 - El volumen fuerte/suave de cada nota se cambia en la fila SYNTH del secuenciador. Fuerte = acento: más brillo y más volumen.
 
+### MIXER
+El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez vuelves a los pasos. Los presets no tocan la mezcla: lo que ajustes aquí se queda.
+
+- **Una tira por pista** (KICK, RUMBLE, HAT, OPEN, CLAP, RIDE, PERC, SYNTH):
+  - **HI / MID / LOW**: EQ de ±12 dB en agudos (6 kHz), medios (1,2 kHz) y graves (180 Hz). Regla de oro del género: los graves son del kick y del rumble; quítaselos al resto.
+  - **PAN**: izquierda y derecha. Kick, rumble y bajo, siempre al centro.
+  - **REV** y **DLY**: envíos (post-fader) a la reverb y al delay compartidos.
+  - **DUCK**: sidechain desde el kick. La pista se aparta en cada bombo y vuelve en ~150 ms. Kick y rumble no lo tienen, porque el rumble ya lleva el suyo.
+  - **Fader** con dB, **vúmetro** (verde, naranja a menos de 6 dB del máximo, rojo al saturar) y **ON/OFF**, el mismo que el de cada módulo.
+- **REVERB**: SIZE (0,5–6 s), TONE y LEVEL. Quita los graves antes de la sala para no embarrar el bombo.
+- **DELAY**: tiempo sincronizado al BPM (1/16, 1/8, 3/16 y 1/4), FEEDBACK, TONE (cada repetición sale más apagada) y LEVEL.
+- **MASTER**: **LOUD** empuja la mezcla contra un clipper suave antes del limitador, como se hace en hard techno para ganar volumen. El vúmetro grande es la salida final.
+
 ## Hoja de ruta
 1. **Hecho:** app instalable, transporte, BPM, kick sintetizado y rumble con sidechain.
 2. **Hecho:** batería (hat, open hat, clap, ride y perc), volumen por paso y swing.
 3. **Hecho:** sinte mono (stab y acid) con filtro de 24 dB, resonancia, envolvente, distorsión, acentos, slides y piano roll por escala.
-4. Efectos y mezcla: reverb, delay, distorsión, EQ por canal y limitador en el máster.
+4. **Hecho:** mezclador (EQ, pan, envíos, sidechain por pista, faders y vúmetros), reverb, delay sincronizado y LOUD en el máster.
 5. Voces: grabar con el micro o subir un audio, trocear, cambiar tono y duración, reverse y efectos.
 6. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
 7. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
@@ -91,12 +104,13 @@ Sinte mono para stabs y líneas ácidas/industriales: sierra, cuadrada y una sie
 ## Estructura (cada archivo toca una sola cosa)
 | Archivo | Qué hace |
 |---|---|
-| `audio.js` | Contexto de audio, bus máster, limitador y utilidades (curva de distorsión, ruido) |
+| `audio.js` | Contexto de audio, bus máster (LOUD y limitador) y utilidades (curva de distorsión, ruido) |
 | `clock.js` | Reloj del secuenciador: programa los pasos por adelantado en el reloj del audio |
 | `kick.js` | Síntesis del bombo |
 | `rumble.js` | Rumble: reverb, filtros, distorsión y sidechain |
 | `drums.js` | Síntesis de la batería |
 | `synth.js` | Sinte mono con filtro, slides y escalas |
+| `mixer.js` | Tiras de canal, sidechain, reverb y delay |
 | `presets.js` | Puntos de partida por estilo (sonidos y patrones) |
 | `scope.js` | Visor de sidechain y espectro |
 | `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |

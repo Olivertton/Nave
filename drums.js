@@ -29,7 +29,7 @@
     ORDER.forEach(function (id) {
       self.p[id] = Object.assign({ on: true }, VOICES[id].def);
       self.out[id] = ctx.createGain();
-      self.out[id].connect(A.bus);
+      self.out[id].connect(A.dest(id));
     });
     this.lastOH = null;
     this.apply();

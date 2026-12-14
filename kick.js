@@ -20,7 +20,7 @@
     this.send = ctx.createGain();            // envío al rumble (señal limpia, sin distorsión)
     this.an = ctx.createAnalyser(); this.an.fftSize = 512;
     this.in.connect(this.hp); this.hp.connect(this.lp);
-    this.lp.connect(this.out); this.out.connect(A.bus); this.out.connect(this.an);
+    this.lp.connect(this.out); this.out.connect(A.dest('kick')); this.out.connect(this.an);
     this.apply();
   }
 

@@ -23,7 +23,7 @@
     kick.send.connect(this.conv);
     this.conv.connect(this.hp); this.hp.connect(this.lp); this.lp.connect(this.pre); this.pre.connect(this.shaper);
     this.shaper.connect(this.lp2); this.lp2.connect(this.duck); this.duck.connect(this.out);
-    this.out.connect(A.bus); this.out.connect(this.an);
+    this.out.connect(A.dest('rumble')); this.out.connect(this.an);
     this.irFor = -1;
     this.apply();
   }
