@@ -1,6 +1,6 @@
 /* Service worker: guarda la app en el dispositivo para que funcione sin conexión.
  * Responde desde la caché y, en segundo plano, descarga la versión nueva (se ve en la siguiente apertura). */
-var CACHE = 'nave-v7';
+var CACHE = 'nave-v8';
 var FILES = ['./', 'index.html', 'style.css', 'manifest.json', 'icon-192.png', 'icon-512.png',
   'audio.js', 'store.js', 'dsp.js', 'controls.js', 'help.js', 'mixer.js', 'kick.js', 'rumble.js', 'drums.js', 'synth.js',
   'vox.js', 'clock.js', 'presets.js', 'scope.js', 'mixerui.js', 'voxui.js', 'songui.js', 'lame.min.js', 'encode.js', 'render.js', 'projui.js', 'school.js', 'main.js'];

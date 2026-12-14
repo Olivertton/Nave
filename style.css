@@ -27,7 +27,7 @@ button { font: inherit; color: var(--txt); }
   height: 100vh; height: 100dvh; gap: 0.8vh; padding: 0.8vh 0.8vw;
 }
 #app > * { flex: 0 0 auto; }
-#app > .main, #app > .mixer, #app > .songv, #app > .projv { flex: 1 1 0; min-height: 0; }
+#app > .main, #app > .mixer, #app > .songv, #app > .projv, #app > .schoolv { flex: 1 1 0; min-height: 0; }
 [hidden] { display: none !important; }
 .na { visibility: hidden; }
 #rotate-hint {
@@ -308,3 +308,32 @@ button { font: inherit; color: var(--txt); }
 .tbtn:disabled { opacity: .5; }
 .pprog { height: 8px; background: #0c0d11; border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 1px #2c303a; }
 .pprog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+
+/* ---------- escuela ---------- */
+.schoolv { background: var(--plate); border: 1px solid var(--line); border-radius: 10px; padding: 1.2vh 1.2vw; display: flex; flex-direction: column; gap: 1vh; overflow: auto; }
+.schoolv .mtitle { color: #fff; }
+.llist { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.lesson {
+  text-align: left; background: var(--plate2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 4px; touch-action: manipulation;
+}
+.lesson b { font-size: clamp(13px, 2.2vh, 17px); }
+.lesson span { color: var(--dim); font-size: clamp(11px, 1.8vh, 13px); line-height: 1.3; }
+.lesson.done { border-color: #2c6a3a; }
+.lesson.done b { color: #6be58a; }
+.lesson:active { background: var(--ctl-hi); }
+.teachbar {
+  display: flex; gap: 1vw; align-items: center; background: #2a2410; border: 1px solid #ffe14d; border-radius: 10px; padding: 0.6vh 1vw;
+}
+.tleft { flex: 1 1 auto; min-width: 0; }
+.ttitle { color: #ffe14d; font-weight: 800; font-size: clamp(10px, 1.6vh, 13px); letter-spacing: .04em; }
+.ttext { color: #fff; font-size: clamp(12px, 2.1vh, 16px); line-height: 1.3; }
+.tright { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.tdots { display: flex; gap: 4px; }
+.tdots i { width: 8px; height: 8px; border-radius: 50%; background: #4a4430; display: block; }
+.tdots i.d { background: #6be58a; }
+.tdots i.c { background: #ffe14d; }
+.tok { color: #6be58a; font-weight: 800; min-width: 5em; font-size: clamp(12px, 2vh, 15px); }
+.tnav { display: flex; gap: 6px; }
+.teach { outline: 3px solid #ffe14d !important; outline-offset: 2px; border-radius: 8px; animation: teachp 1s ease-in-out infinite; }
+@keyframes teachp { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,225,77,.0); } 50% { box-shadow: 0 0 14px 4px rgba(255,225,77,.55); } }

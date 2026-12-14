@@ -1,4 +1,4 @@
-# Nave · etapa 7
+# Nave · etapa 8
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -116,6 +116,19 @@ El botón **ARREGLO** abre la canción completa en bloques de **8 compases** (32
 - Una canción de 4 minutos tarda alrededor de un par de minutos en calcularse; la barra muestra el progreso.
 - **Para pincharla en Mesa_dj**: BIBLIOTECA → **+ Importar** y elige el MP3. Título, artista y género salen de las etiquetas, y el BPM lo analiza Mesa_dj (si sale la mitad, usa ×2).
 
+### ESCUELA
+Lecciones cortas con la app de verdad. Cada paso dice qué hacer, **resalta en amarillo** el control y **comprueba solo** que lo has hecho; entonces pasa al siguiente. Arriba tienes ◀, SALTAR/SIGUIENTE y SALIR.
+
+1. **Tu primer kick hard**: del bombo limpio a distorsión, TONE, DECAY, rumble y sidechain.
+2. **El groove**: open hat a contratiempo, clap en 2 y 4, ride suave, perc y swing.
+3. **Línea ácida**: notas, slides, resonancia, el gesto del cutoff, acentos y KEY igual que el bombo.
+4. **Loop schranz**: 160 BPM, bombo corto, hats a semicorcheas y loop de perc metálica.
+5. **Mezclar**: quitar graves donde sobran, reverb, sidechain y LOUD.
+6. **De loop a canción**: duplicar patrones, plantilla de arreglo, frases de 32 compases.
+7. **Voces**: grabar o subir, recortar, chops, pitch abajo, reverse y gate.
+
+Cada lección empieza desde un estado preparado. Antes, lo que tenías se guarda como proyecto **"Antes de la escuela"** (lo recuperas en PROYECTO). Las lecciones terminadas salen con ✓.
+
 ### MIXER
 El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez vuelves a los pasos. Los presets no tocan la mezcla: lo que ajustes aquí se queda.
 
@@ -137,7 +150,7 @@ El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez
 5. **Hecho:** voces (grabar o subir, región, 8 chops, tono y duración por separado, reverse, filtro, drive, gate).
 6. **Hecho:** patrones A–D, arreglo por bloques de 8 compases con pistas por bloque, automatización de filtro y plantilla.
 7. **Hecho:** proyectos (guardar, abrir, archivo) y exportar a MP3 con etiquetas para Mesa_dj o a WAV, con render offline.
-8. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
+8. **Hecho:** escuela con 7 lecciones guiadas que resaltan el control y comprueban solas cada paso.
 
 ## Estructura (cada archivo toca una sola cosa)
 | Archivo | Qué hace |

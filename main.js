@@ -471,6 +471,7 @@
     views.song = root.NaveSongUI(api); app.appendChild(views.song.el);
     views.proj = root.NaveProjectUI(api); app.appendChild(views.proj.el);
     views.school = root.NaveSchoolUI(api); app.appendChild(views.school.el);
+    app.insertBefore(views.school.banner, seqEl);   // la lección en curso va encima de los pasos
     scope = new root.Scope(cv, kick, rumble, clock);
   }
 
@@ -488,7 +489,7 @@
   /* Vista: 'seq' (pasos + módulos), 'mix', 'song', 'proj' ocupan la pantalla; 'school' es un panel sobre los pasos. */
   function showView(v) {
     st.view = v;
-    var full = v === 'mix' || v === 'song' || v === 'proj';
+    var full = v === 'mix' || v === 'song' || v === 'proj' || v === 'school';
     seqEl.hidden = full; mainEl.hidden = full;
     Object.keys(views).forEach(function (k) {
       views[k].el.hidden = k !== v;
