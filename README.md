@@ -1,4 +1,4 @@
-# Nave · etapa 1
+# Nave · etapa 2
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -10,10 +10,13 @@ Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonid
 ## Cómo se usa
 - **▶ / ■**: arranca y para (también con la barra espaciadora si conectas un teclado).
 - **BPM**: con − y + (si los mantienes pulsados, va más rápido), o arrastrando el número arriba o abajo. Doble toque = 150. Rango de 120 a 180.
-- **Presets**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el patrón y todos los knobs. Limpio sirve para oír el bombo sin distorsión ni rumble y entender qué hace cada knob.
-- **Pasos**: 16 por compás. Cada cuadro es una semicorchea y cada grupo de 4 es un tiempo. Tócalos para poner o quitar bombos.
+- **SWING** (0–50 %): retrasa la 2ª y la 4ª semicorchea de cada tiempo para dar rebote. Afecta a todas las pistas. En hard techno se usa poco, entre 0 y 15 %.
+- **Presets**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el swing, los patrones de todas las pistas y todos los knobs. Limpio deja solo el bombo, sin distorsión ni rumble, para entender qué hace cada knob.
+- **Pistas**: KICK, HAT, OPEN (hat abierto), CLAP, RIDE y PERC. Cada una tiene su fila de 16 pasos; cada cuadro es una semicorchea y cada grupo de 4 es un tiempo.
+- **Volumen por paso**: un toque pone el paso **fuerte** (color lleno), otro lo deja **suave** (color apagado) y otro lo vacía.
+- **Elegir pista**: toca su nombre (a la izquierda) y debajo aparecen sus controles. Con KICK salen el kick y el rumble.
 - **Knobs**: arrastra arriba o abajo. Doble toque = valor inicial. Al tocar uno, la línea de ayuda de arriba explica qué hace.
-- **ON / OFF** en cada módulo: apaga ese sonido para oír el otro solo.
+- **ON / OFF** en cada módulo: apaga ese sonido para oír los demás. La fila de una pista apagada se ve atenuada.
 - **Visor**:
   - Arriba se ve un compás con el volumen del bombo (azul) y el del rumble (naranja). Ahí se ve el *sidechain*: el naranja se hunde en cada bombo.
   - Abajo está el espectro de graves de la salida; la línea azul marca la nota del bombo (TUNE).
@@ -42,9 +45,20 @@ Es la técnica clásica de DAW: un envío del bombo limpio a una reverb larga, f
 | DUCK | Profundidad del sidechain |
 | RELEASE | Lo que tarda en volver tras cada bombo |
 
+### Batería
+Todo sintetizado: los metales (hats y ride) salen de 6 osciladores cuadrados desafinados, como en las cajas de ritmos clásicas; el clap, de ruido filtrado con tres palmadas seguidas y una cola; la perc, de un tono que cae y se satura.
+
+| Pista | Knobs |
+|---|---|
+| HAT | TONE (brillo), DECAY, LEVEL |
+| OPEN | TONE, DECAY, LEVEL. El HAT lo corta al sonar (*choke*), como en una caja de ritmos real |
+| CLAP | TONE (cuerpo de la palmada), DECAY (cola), LEVEL |
+| RIDE | TONE, DECAY, LEVEL |
+| PERC | TUNE (nota: grave = tom industrial, aguda = "toc" metálico), DECAY, DRIVE, LEVEL |
+
 ## Hoja de ruta
 1. **Hecho:** app instalable, transporte, BPM, kick sintetizado y rumble con sidechain.
-2. Batería: hats, clap, ride y percusión industrial; swing y volumen por paso.
+2. **Hecho:** batería (hat, open hat, clap, ride y perc), volumen por paso y swing.
 3. Sintes: stab ácido o industrial con filtro, resonancia y distorsión, y secuenciador de notas.
 4. Efectos y mezcla: reverb, delay, distorsión, EQ por canal y limitador en el máster.
 5. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
@@ -58,7 +72,8 @@ Es la técnica clásica de DAW: un envío del bombo limpio a una reverb larga, f
 | `clock.js` | Reloj del secuenciador: programa los pasos por adelantado en el reloj del audio |
 | `kick.js` | Síntesis del bombo |
 | `rumble.js` | Rumble: reverb, filtros, distorsión y sidechain |
-| `presets.js` | Puntos de partida por estilo |
+| `drums.js` | Síntesis de la batería |
+| `presets.js` | Puntos de partida por estilo (sonidos y patrones) |
 | `scope.js` | Visor de sidechain y espectro |
 | `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |
 | `main.js` | Une todo: interfaz, ayuda, guardado y bucle de dibujo |
