@@ -1,4 +1,4 @@
-# Nave · etapa 4
+# Nave · etapa 6
 
 Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonido se sintetiza dentro de la app, sin samples. Es la compañera de [Mesa_dj](https://github.com/Olivertton/Mesa_dj): lo que produzcas aquí se podrá pinchar allí.
 
@@ -9,10 +9,12 @@ Groovebox para hacer pistas de hard techno y schranz en la tablet. Todo el sonid
 
 ## Cómo se usa
 - **▶ / ■**: arranca y para (también con la barra espaciadora si conectas un teclado).
+- **PATRÓN / CANCIÓN** (al lado del ▶): PATRÓN repite el patrón que estás editando; CANCIÓN toca el arreglo de principio a fin.
 - **BPM**: con − y + (si los mantienes pulsados, va más rápido), o arrastrando el número arriba o abajo. Doble toque = 150. Rango de 120 a 180.
 - **SWING** (0–50 %): retrasa la 2ª y la 4ª semicorchea de cada tiempo para dar rebote. Afecta a todas las pistas. En hard techno se usa poco, entre 0 y 15 %.
-- **Presets**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el swing, los patrones de todas las pistas y todos los knobs. Limpio deja solo el bombo, sin distorsión ni rumble, para entender qué hace cada knob.
-- **Pistas**: KICK, HAT, OPEN (hat abierto), CLAP, RIDE, PERC y SYNTH. Cada una tiene su fila de 16 pasos; cada cuadro es una semicorchea y cada grupo de 4 es un tiempo.
+- **PRESETS ▾**: puntos de partida (Hard 150, Industrial 155, Schranz 160 y Limpio). Ponen el tempo, el swing, los sonidos y los pasos del patrón que estás editando (menos la voz). La mezcla y el arreglo no se tocan. Limpio deja solo el bombo, sin distorsión ni rumble, para entender qué hace cada knob.
+- **Patrones A–D** (a la derecha de la línea de ayuda): cuatro variaciones del compás, p. ej. A = base, B = drop, C = break. **DUPLICAR** copia el patrón al siguiente y te lleva a él; **BORRAR** lo vacía (dos toques).
+- **Pistas**: KICK, HAT, OPEN (hat abierto), CLAP, RIDE, PERC, SYNTH y VOX. Cada una tiene su fila de 16 pasos; cada cuadro es una semicorchea y cada grupo de 4 es un tiempo.
 - **Volumen por paso**: un toque pone el paso **fuerte** (color lleno), otro lo deja **suave** (color apagado) y otro lo vacía.
 - **Elegir pista**: toca su nombre (a la izquierda) y debajo aparecen sus controles. Con KICK salen el kick y el rumble.
 - **Knobs**: arrastra arriba o abajo. Doble toque = valor inicial. Al tocar uno, la línea de ayuda de arriba explica qué hace.
@@ -78,6 +80,28 @@ Sinte mono para stabs y líneas ácidas/industriales: sierra, cuadrada y una sie
 - **SLIDE**: liga ese paso con el siguiente. El tono se desliza sin volver a atacar.
 - El volumen fuerte/suave de cada nota se cambia en la fila SYNTH del secuenciador. Fuerte = acento: más brillo y más volumen.
 
+### VOX (voces)
+La única pista que no es sintetizada: es tu voz o un audio tuyo.
+
+- **● GRABAR**: graba con el micro, hasta 30 s. Toca otra vez para parar. Para que no se cuele lo que suena, mejor con auriculares. El navegador pide permiso la primera vez, y solo funciona desde GitHub Pages (https).
+- **SUBIR**: elige un audio de la tablet (mp3, m4a, wav…). Se usan los primeros 30 s. El audio se normaliza y se guarda en la tablet: sigue ahí al volver a abrir la app.
+- **Región y chops**: arrastra las dos asas blancas de la onda para elegir el trozo que te interesa. Se divide en **8 chops** numerados; toca uno para oírlo.
+- **Rejilla de chops**: cada fila es un chop (1–8). Toca una celda para que ese chop suene en ese paso; el fuerte/suave se cambia en la fila VOX de arriba. Es mono: un chop nuevo corta al anterior.
+- **PITCH**: ±12 semitonos sin cambiar la duración. **STRETCH**: de 0,5× a 2× la duración sin cambiar el tono. Ambos usan WSOLA: en cambios moderados suenan limpios; en cambios grandes, más robóticos (que en este género suele venir bien).
+- **REVERSE**: da la vuelta a la región.
+- **FILTER**: a la izquierda paso-bajo (apagada), a la derecha paso-alto (de radio). **DRIVE**: distorsión. **GATE**: cuánto suena cada chop (ENTERO o de 1 a 8 pasos). **LEVEL**: volumen.
+- En el MIXER tiene su tira (VOX), con algo de reverb, delay y sidechain de partida.
+
+### ARREGLO
+El botón **ARREGLO** abre la canción completa en bloques de **8 compases** (32 bloques = 256 compases). Cada 4 bloques forman una **frase de 32 compases**, marcada con una línea: son las mismas frases que cuentas al pinchar en Mesa_dj.
+
+- **Fila PATRÓN**: toca para elegir qué patrón suena en cada bloque (A, B, C, D o – = silencio). La canción termina en el último bloque con patrón.
+- **Filas de pistas**: enciende o apaga cada pista en cada bloque (× = apagada). Así se construye una pista: meter y quitar elementos cada 8–16 compases. Al apagar el KICK también se calla el rumble.
+- **Fila FILTRO**: automatiza un filtro sobre toda la mezcla en ese bloque. **↗LP** se abre desde apagado, **↘LP** se cierra y **↗HP** va quitando graves (la subida típica antes del drop).
+- **PLANTILLA**: rellena una estructura típica de hard techno: intro 32 · subida 16 · drop 32 · break 16 (sin bombo) · drop 32 · salida 32 = 160 compases, unos 4:16 a 150 BPM. Usa A como base, B para los drops y C para el break si los tienes.
+- **Número de compás**: tócalo para tocar la canción desde ahí (pasa a modo CANCIÓN). Arriba se ve el compás y el tiempo.
+- En modo CANCIÓN, la vista de pasos enseña el patrón que está sonando.
+
 ### MIXER
 El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez vuelves a los pasos. Los presets no tocan la mezcla: lo que ajustes aquí se queda.
 
@@ -96,25 +120,26 @@ El botón **MIXER** de arriba cambia a la mesa de mezclas, y al tocarlo otra vez
 2. **Hecho:** batería (hat, open hat, clap, ride y perc), volumen por paso y swing.
 3. **Hecho:** sinte mono (stab y acid) con filtro de 24 dB, resonancia, envolvente, distorsión, acentos, slides y piano roll por escala.
 4. **Hecho:** mezclador (EQ, pan, envíos, sidechain por pista, faders y vúmetros), reverb, delay sincronizado y LOUD en el máster.
-5. Voces: grabar con el micro o subir un audio, trocear, cambiar tono y duración, reverse y efectos.
-6. Arreglo: patrones encadenados en frases de 32 compases (intro, break, drop) y automatización.
+5. **Hecho:** voces (grabar o subir, región, 8 chops, tono y duración por separado, reverse, filtro, drive, gate).
+6. **Hecho:** patrones A–D, arreglo por bloques de 8 compases con pistas por bloque, automatización de filtro y plantilla.
 7. Exportar WAV con el BPM en el nombre para la biblioteca de Mesa_dj; guardar y cargar proyectos.
 8. Escuela: lecciones guiadas que te dicen qué tocar y comprueban que lo has hecho.
 
 ## Estructura (cada archivo toca una sola cosa)
 | Archivo | Qué hace |
 |---|---|
-| `audio.js` | Contexto de audio, bus máster (LOUD y limitador) y utilidades (curva de distorsión, ruido) |
+| `audio.js` | Contexto de audio, bus máster (filtro de arreglo, LOUD y limitador) y utilidades |
+| `store.js` | Almacén en la tablet (IndexedDB): voz y proyectos |
+| `dsp.js` | Cambio de duración (WSOLA) y de tono para las voces |
 | `clock.js` | Reloj del secuenciador: programa los pasos por adelantado en el reloj del audio |
-| `kick.js` | Síntesis del bombo |
-| `rumble.js` | Rumble: reverb, filtros, distorsión y sidechain |
-| `drums.js` | Síntesis de la batería |
-| `synth.js` | Sinte mono con filtro, slides y escalas |
 | `mixer.js` | Tiras de canal, sidechain, reverb y delay |
+| `kick.js`, `rumble.js`, `drums.js`, `synth.js`, `vox.js` | Los instrumentos |
 | `presets.js` | Puntos de partida por estilo (sonidos y patrones) |
+| `help.js` | Textos de la línea de ayuda |
 | `scope.js` | Visor de sidechain y espectro |
 | `controls.js` | Botón, knob y fader táctiles (los mismos que Mesa_dj) |
-| `main.js` | Une todo: interfaz, ayuda, guardado y bucle de dibujo |
+| `mixerui.js`, `voxui.js`, `songui.js`, `projui.js`, `school.js` | Vistas: mezclador, voces, arreglo, proyecto y escuela |
+| `main.js` | Estado (patrones, canción), reproducción, interfaz principal y guardado |
 | `sw.js`, `manifest.json`, `icon-*.png` | App instalable y sin conexión |
 | `style.css` | Aspecto |
 

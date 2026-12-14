@@ -11,6 +11,7 @@
     this.bpm = 150;
     this.playing = false;
     this.step = 0;
+    this.count = 0;         // pasos desde el principio (para el modo canción)
     this.next = 0;
     this.queue = [];        // pasos ya programados {s, t}, para que la pantalla siga al audio
     this.onStep = [];       // funciones (paso, tiempo, duración del paso)
@@ -25,11 +26,12 @@
 
   Clock.prototype.stepDur = function () { return 60 / this.bpm / 4; };
 
-  Clock.prototype.start = function () {
+  Clock.prototype.start = function (from) {
     if (this.playing) return;
     var ctx = A.ctx;
     this.playing = true;
-    this.step = 0;
+    this.count = from || 0;
+    this.step = this.count % STEPS;
     this.next = ctx.currentTime + 0.06;
     this.queue = [];
     var self = this;
@@ -53,11 +55,13 @@
     // si la tablet se ha quedado colgada un rato, no intentes "recuperar" pasos atrasados de golpe
     if (this.next < ctx.currentTime - 0.2) this.next = ctx.currentTime + 0.02;
     while (this.next < limit) {
-      var d = this.stepDur(), s = this.step, t = this.next;
-      this.onStep.forEach(function (f) { f(s, t, d); });
-      this.queue.push({ s: s, t: t });
+      var d = this.stepDur(), s = this.step, t = this.next, k = this.count;
+      this.onStep.forEach(function (f) { f(s, t, d, k); });
+      if (!this.playing) return;            // un paso puede parar el reloj (fin de la canción)
+      this.queue.push({ s: s, t: t, k: k });
       this.next += d;
       this.step = (s + 1) % STEPS;
+      this.count = k + 1;
     }
   };
 
@@ -68,7 +72,7 @@
     while (q.length > 1 && q[1].t <= t) q.shift();
     if (!q.length || q[0].t > t) return null;
     var frac = Math.min(1, (t - q[0].t) / this.stepDur());
-    return { step: q[0].s, frac: frac, bar: (q[0].s + frac) / STEPS };
+    return { step: q[0].s, frac: frac, bar: (q[0].s + frac) / STEPS, count: q[0].k };
   };
 
   Clock.STEPS = STEPS;

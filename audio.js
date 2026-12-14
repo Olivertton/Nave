@@ -36,7 +36,10 @@
     A.loud.curve = c;
     A.loud.oversample = '4x';
     A.loudOut = ctx.createGain();
-    A.bus.connect(A.loudIn); A.loudIn.connect(A.loud); A.loud.connect(A.loudOut); A.loudOut.connect(A.master);
+    // filtros de toda la mezcla, para la automatización del arreglo (aperturas, cierres y subidas)
+    A.mhp = ctx.createBiquadFilter(); A.mhp.type = 'highpass'; A.mhp.frequency.value = 10; A.mhp.Q.value = 0.9;
+    A.mlp = ctx.createBiquadFilter(); A.mlp.type = 'lowpass'; A.mlp.frequency.value = 22000; A.mlp.Q.value = 0.9;
+    A.bus.connect(A.mhp); A.mhp.connect(A.mlp); A.mlp.connect(A.loudIn); A.loudIn.connect(A.loud); A.loud.connect(A.loudOut); A.loudOut.connect(A.master);
     A.master.connect(A.lim);
     A.lim.connect(A.an);
     A.an.connect(ctx.destination);
@@ -49,6 +52,16 @@
     var t = A.ctx.currentTime, g = 1 + amount * 3;
     A.loudIn.gain.setTargetAtTime(g / 4, t, 0.02);          // /4: la curva está escalada ×4
     A.loudOut.gain.setTargetAtTime(1 / (1 + amount * 0.6), t, 0.02);
+  };
+
+  /* Automatización del filtro máster en t. mode: 0 nada, 1 abre (LP), 2 cierra (LP), 3 subida (HP). pos 0..1 dentro del bloque. */
+  A.filterAt = function (t, mode, pos) {
+    var lp = 22000, hp = 10;
+    if (mode === 1) lp = 200 * Math.pow(100, pos);
+    else if (mode === 2) lp = 20000 * Math.pow(0.01, pos);
+    else if (mode === 3) hp = 10 * Math.pow(120, pos * pos);
+    A.mlp.frequency.setTargetAtTime(Math.min(22000, lp), t, 0.02);
+    A.mhp.frequency.setTargetAtTime(hp, t, 0.02);
   };
 
   /* A dónde conecta cada instrumento: su canal del mezclador si existe; si no, directo al bus. */

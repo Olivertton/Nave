@@ -4,11 +4,11 @@
   'use strict';
   var A = root.NaveAudio;
 
-  var CHANNELS = ['kick', 'rumble', 'ch', 'oh', 'clap', 'ride', 'perc', 'synth'];
+  var CHANNELS = ['kick', 'rumble', 'ch', 'oh', 'clap', 'ride', 'perc', 'synth', 'vox'];
   var CH_DEF = { hi: 0, mid: 0, lo: 0, pan: 0, rev: 0, dly: 0, duck: 0, vol: 0.85 };
   var CH_START = {   // punto de partida razonable para hard techno
     clap: { rev: 0.25 }, perc: { dly: 0.15, pan: -0.15 }, ride: { pan: 0.1 }, ch: { pan: 0.12 },
-    synth: { dly: 0.18, duck: 0.35 }, oh: { duck: 0.2 }
+    synth: { dly: 0.18, duck: 0.35 }, oh: { duck: 0.2 }, vox: { rev: 0.2, dly: 0.2, duck: 0.3, lo: -0.4 }
   };
   var FX_DEF = { rsize: 0.45, rtone: 0.5, rlevel: 0.7, dtime: 1, dfb: 0.4, dtone: 0.5, dlevel: 0.6, loud: 0.3 };
   var DTIMES = [{ n: '1/16', b: 0.25 }, { n: '1/8', b: 0.5 }, { n: '3/16', b: 0.75 }, { n: '1/4', b: 1 }];
